@@ -1,0 +1,7 @@
+item,current_dkk_month,candidate_dkk_month,move_dkk_once
+Compute and storage,6000,4000,0
+Backup,1000,800,0
+Support and on-call labour,2500,1800,0
+Traffic and addresses,1000,400,0
+Licences,1500,1000,0
+Migration work (40 hours at DKK 600),0,0,24000
