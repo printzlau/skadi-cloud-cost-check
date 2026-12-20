@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Cloud migration cost check · Skadi</title>
+<style>
+:root{color-scheme:light;--ink:#172844;--faint:#52647a;--line:#dce4ed;--blue:#2556c9;--green:#006f5c;--paper:#f3f6fa;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}body{font-variant-numeric:tabular-nums}main,header,footer{max-width:1180px;width:92%;margin:auto}
+header,.row,.tools,.pair,.keys{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{height:78px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-weight:770;font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:8px}
+.grow{flex:1}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cbd6e3;border-radius:8px;padding:8px 11px;min-width:0}
+button,select{cursor:pointer;font-size:14px;font-weight:600}button:hover,select:hover{border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}
+input{width:100%;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+input:invalid{border-color:#ad2c28;background:#fff2ef}
+:focus-visible{outline:3px solid #84adff;outline-offset:2px}
+h1{font-size:clamp(28px,3vw,39px);line-height:1.16;letter-spacing:-1.4px;margin:6px 0 10px}
+h2{font-size:18px;letter-spacing:-.35px}
+header span,small,p,footer,.keys{color:var(--faint)}small{font-size:13px;display:block}
+.intro{margin:32px 0 24px}
+.eyebrow{font-weight:750;color:var(--blue);font-size:12px;text-transform:uppercase;letter-spacing:1.45px}
+.grid{display:grid;grid-template-columns:1fr 1.07fr;gap:22px;align-items:start}
+.stack{display:grid;gap:18px;min-width:0}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0;box-shadow:0 3px 6px #1f367503}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+td,th{padding:5px;text-align:right}th{font-weight:550}
+th:first-child{text-align:left;padding-left:0;width:42%}th:last-child,td:last-child{padding-right:0}
+thead th{font-weight:600;color:var(--faint);font-size:13px}
+tfoot{border-top:1px solid var(--line)}tfoot th,tfoot td{padding-top:10px;font-weight:700}
+.pair{align-items:flex-end;margin-top:15px;gap:14px}.pair label{flex:1;min-width:105px;font-size:14px;font-weight:550}
+.pair input{display:block;margin-top:5px}.pair+small,table+small{margin-top:12px}
+.summary{background:#102844;border-color:#102844;color:white}
+.summary p,.summary small{color:#c6d6e8}
+.summary .eyebrow{color:#99e5d1}
+#benefit{font-size:clamp(30px,3vw,42px);line-height:1.25;font-weight:720;letter-spacing:-1.5px;margin:7px 0 4px;overflow-wrap:anywhere}
+.summary .metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #ffffff38;padding-top:16px;margin-top:20px}
+.metrics b{display:block;font-size:19px;letter-spacing:-.5px;overflow-wrap:anywhere}
+.keys{font-size:13px;margin:10px 0 0}.keys span:before{content:"";display:inline-block;width:19px;border-top:3px solid var(--blue);vertical-align:middle;margin-right:6px}
+.keys span+span:before{border-color:var(--green);border-top-style:dashed}
+#plot{width:100%;display:block}
+.insight{margin-top:8px;background:#edf8f5;color:#164e45;border-radius:10px;padding:14px;font-size:14px}
+#invalid{border-left:4px solid #af2929;color:#90231e}
+.tools{margin:18px 0}.primary{background:var(--blue);color:white;border-color:var(--blue)}
+details{font-size:14px;margin-bottom:20px}summary{cursor:pointer;font-weight:650}details p,details pre{margin-top:9px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:0 0 28px;font-size:13px}a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:18px}header{height:64px}.intro{margin:22px 0}.grid,.stack{gap:14px}}
+@media(max-width:530px){header span{display:none}header{gap:6px}th:first-child{width:36%}td,th{padding:4px 2px;font-size:13px}input{padding:8px 4px;font-size:16px}td input{font-size:14px}.card{padding:14px}.metrics b{font-size:16px}.tools{gap:8px}.pair{gap:10px}button{padding:8px}.summary .metrics{gap:10px}main,header,footer{width:94%}}
+@media print{body{background:white}main,header,footer{width:100%}header{height:42px}.grid{grid-template-columns:1fr 1fr;gap:12px}.intro{margin:12px 0}button,select,.tools,details,footer a{display:none}.summary,.summary *{color:var(--ink)!important;background:white}.card{padding:12px;box-shadow:none;border-color:#ccd5de;break-inside:avoid}input{border:none;padding:2px}h1{font-size:24px}#benefit{font-size:28px}.pair label{min-width:80px}.pair{margin-top:6px}.stack{gap:10px}footer{margin-top:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2556c9"/><path d="M6 22 13 9 20 22H6ZM17 14 20 9 27 22H23" stroke="white" fill="none" stroke-width="2.1" stroke-linejoin="round"/></svg>Skadi</div>
+<span data-t="local"></span><div class="grow"></div>
+<button id="reset" data-t="reset"></button><select id="lang" aria-label="Language / Sprog"><option value="en">English</option><option value="da">Dansk</option></select></header>
+<main>
+<noscript>Enable JavaScript to calculate locally. You can also use compare.py.</noscript>
+<section class="intro"><div class="eyebrow" data-t="kicker"></div><h1 data-t="title"></h1><p data-t="intro"></p></section>
+<div class="grid">
+<div class="stack" id="inputs">
+<section class="card">
+<h2 data-t="monthly"></h2>
+<table><thead><tr><th data-t="line"></th><th data-t="now"></th><th data-t="next"></th></tr></thead>
+<tbody id="costs"></tbody>
+<tfoot><tr><th data-t="subtotal"></th><td id="current"></td><td id="candidate"></td></tr></tfoot></table>
+<small data-t="scope"></small>
+</section>
+<section class="card">
+<h2 data-t="move"></h2>
+<div class="pair"><label><span data-t="term"></span><input id="months" type="number" min="1" max="60" step="1" value="12" required></label>
+<label><span data-t="overlap"></span><input id="overlap" type="number" min="0" max="60" step="1" value="1" required></label></div>
+<div class="pair"><label><span data-t="once"></span><input id="once" type="number" min="0" max="999999999" step=".01" value="24000" required></label></div>
+<div class="pair"><label><span data-t="extra"></span><input id="hours" type="number" min="0" max="10000" step=".01" value="0" required></label>
+<label><span data-t="rate"></span><input id="rate" type="number" min=".01" max="999999" step=".01" value="500" required></label></div>
+<small data-t="labour"></small>
+</section>
+</div>
+<div class="stack" id="results" aria-live="polite">
+<section id="invalid" class="card" role="alert" hidden data-t="invalid"></section>
+<section class="card summary" id="summary">
+<div class="eyebrow" id="headline"></div><div id="benefit"></div><p id="recovery"></p>
+<div class="metrics">
+<div><small data-t="stay"></small><b id="stay"></b></div><div><small data-t="switch"></small><b id="switch"></b></div>
+<div><small data-t="both"></small><b id="both"></b></div><div><small data-t="later"></small><b id="recurring"></b></div>
+</div></section>
+<section class="card" id="chart">
+<h2 data-t="total"></h2>
+<div class="keys"><span data-t="keep"></span><span data-t="change"></span></div>
+<svg id="plot" role="img" viewBox="0 0 480 224"></svg>
+<small id="plotNote"></small><div class="insight" id="threshold"></div>
+</section>
+</div>
+</div>
+<div class="tools"><button id="print" class="primary" data-t="print"></button><button id="export" data-t="download"></button><small data-t="privacy"></small></div>
+<details><summary data-t="method"></summary><p data-t="explain"></p><p data-t="command"></p><pre id="cli"></pre></details>
+</main>
+<footer><span data-t="credit"></span> <a href="https://www.skadi.eu/assessment?lang=da&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=azure_cost_pilot" data-t="link"></a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const words={
+local:['Local calculator','Lokal beregner'],reset:['Reset example','Nulstil eksempel'],
+kicker:['Cloud migration · DKK excluding VAT','Cloudflytning · DKK ekskl. moms'],
+title:['Would moving your servers pay off?','Kan det betale sig at flytte jeres servere?'],
+intro:['Start with the fictional example or enter comparable quotes for one workload.','Start med det tænkte eksempel, eller indtast sammenlignelige tilbud for samme opgave.'],
+monthly:['Monthly costs','Månedlige udgifter'],line:['Cost item','Udgift'],now:['Current','Nuværende'],next:['Candidate','Nyt tilbud'],
+subtotal:['Base total','I alt pr. måned'],scope:['Match backup retention, support and recovery responsibilities across both offers.','Sammenlign samme opbevaringstid for backup, support og ansvar ved gendannelse.'],
+move:['Migration and operations','Flytning og drift'],term:['Period in months','Periode i måneder'],overlap:['Months of overlap','Måneder med dobbelt drift'],
+once:['One-off migration costs (DKK)','Engangsudgifter ved flytning (DKK)'],
+extra:['Extra hours per month','Ekstra timer pr. måned'],rate:['DKK per extra hour','DKK pr. ekstra time'],
+labour:['Count only work beyond the support included above. Both providers bill during overlap.','Medregn kun timer ud over den support, der allerede er med. Begge leverandører fakturerer under dobbelt drift.'],
+invalid:['Complete every field within its limits. Use whole months, a positive hourly rate and at most two decimal places for costs and hours.','Udfyld alle felter inden for grænserne. Brug hele måneder, en positiv timepris og højst to decimaler for beløb og timer.'],
+stay:['Total if you stay','Samlet pris ved at blive'],switch:['Total if you move','Samlet pris ved flytning'],
+both:['Overlap cost in period','Dobbelt drift i perioden'],later:['New monthly incl. extra work','Ny månedspris inkl. ekstra timer'],
+total:['Cumulative cost','Samlede udgifter over tid'],keep:['Stay','Bliv'],change:['Move','Flyt'],
+print:['Print or save PDF','Udskriv eller gem PDF'],download:['Download base costs (CSV)','Hent grundbeløb (CSV)'],
+privacy:['Figures stay in this tab. Reloading resets the example.','Tallene bliver i fanen. Genindlæs siden for at nulstille.'],
+method:['How the calculation works','Sådan beregner vi prisen'],
+explain:['Staying costs the current monthly total times the period. Moving adds the one-off cost, the new monthly total including extra hours from month one, and the old bill during overlap. Break-even is the first full month when moving costs no more than staying. Rates are constant. Account separately for any remaining commitments.','Hvis I bliver, betaler I den nuværende månedspris i hele perioden. Flytter I, betaler I engangsbeløbet, den nye månedspris med ekstra timer fra første måned samt den gamle pris under dobbelt drift. Flytningen har tjent sig hjem den første hele måned, hvor den samlet koster højst det samme som at blive. Priserne er faste. Husk resterende bindinger.'],
+command:['The CSV contains the base amounts. Run this command beside compare.py to include the selected period, overlap and extra work.','CSV-filen indeholder grundbeløbene. Kør denne kommando sammen med compare.py for også at medregne perioden, dobbelt drift og ekstra timer.'],
+credit:['Made for Skadi with AI assistance. All example amounts are fictional.','Udarbejdet for Skadi med AI-assistance. Alle eksempelbeløb er fiktive.'],
+link:['What to collect for a migration assessment','Oplysninger til en vurdering af flytningen'],
+compute:['Compute and storage','Server og lager'],backup:['Backup','Backup'],support:['Support and on-call labour','Support og vagt'],traffic:['Traffic and addresses','Trafik og IP-adresser'],licence:['Licences','Licenser']
+};
+const rows=[['compute',6000,4000],['backup',1000,800],['support',2500,1800],['traffic',1000,400],['licence',1500,1000]];
+let da=false;
+const t=k=>words[k][Number(da)];
+const number=n=>n.toLocaleString(da?'da-DK':'en-GB',{maximumFractionDigits:2});
+const money=n=>number(n/100)+' DKK';
+const put=(key,value)=>$(key).textContent=value;
+const cents=id=>Math.round($(id).valueAsNumber*100);
+const total=side=>rows.reduce((sum,[key])=>sum+cents(side+key),0);
+function build(){
+  for(const [key,a,b] of rows){
+    const tr=$('costs').insertRow();
+    tr.innerHTML='<th scope="row" data-t="'+key+'"></th>';
+    for(const [side,value] of [['now',a],['next',b]]){
+      const cell=tr.insertCell();
+      cell.innerHTML='<input type="number" min="0" max="999999999" step=".01" required id="'+side+key+'" value="'+value+'">';
+    }
+  }
+}
+function language(){
+  da=$('lang').value==='da';
+  document.documentElement.lang=da?'da':'en';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  for(const [key] of rows)for(const side of ['now','next'])$(side+key).setAttribute('aria-label',t(key)+' · '+t(side));
+  render();
+}
+function draw(points,month){
+  const n=points.length-1, peak=Math.max(100,...points[n]);
+  const x=m=>80+384*m/n, y=v=>183-166*v/peak;
+  let svg='';
+  for(let i=0;i<=4;i++){
+    const v=Math.floor(peak*i/4);
+    const label=(v/100).toLocaleString(da?'da-DK':'en-GB',{notation:'compact',maximumFractionDigits:1});
+    svg+='<path stroke="#e1e9ee" d="M80 '+y(v)+'H464"/><text x="70" text-anchor="end" y="'+(y(v)+4)+'">'+label+'</text>';
+  }
+  for(const i of new Set(Array.from({length:7},(_,k)=>Math.round(n*k/6)))){
+    svg+='<text x="'+x(i)+'" y="207" text-anchor="middle">'+i+'</text>';
+  }
+  for(let j=0;j<2;j++){
+    const coords=points.map((p,i)=>x(i)+','+y(p[j])).join(' ');
+    svg+='<polyline points="'+coords+'" fill="none" stroke="'+(j?'#006f5c':'#2556c9')+'" stroke-width="3.5" '+(j?'stroke-dasharray="8 5"':'')+'/>';
+  }
+  if(month!==null&&month<=n){
+    const cy=y(points[month][1]);
+    svg+='<path d="M'+x(month)+' 183 V'+cy+'" stroke="#006f5c" stroke-dasharray="3 4"/><circle cx="'+x(month)+'" cy="'+cy+'" r="5" fill="#006f5c" stroke="white" stroke-width="2"/>';
+  }
+  $('plot').innerHTML='<g font-size="13" fill="#52647a">'+svg+'</g>';
+  $('plot').setAttribute('aria-label',t('total')+'. '+$('recovery').textContent+'. '+money(points[n][0])+' / '+money(points[n][1]));
+}
+function render(){
+  const bad=[...document.querySelectorAll('input')].some(el=>!el.validity.valid);
+  $('invalid').hidden=!bad;
+  for(const id of ['chart','summary'])$(id).hidden=bad;
+  for(const id of ['print','export'])$(id).disabled=bad;
+  if(bad){put('current','—');put('candidate','—');put('cli','');return}
+  const n=$('months').valueAsNumber, overlap=$('overlap').valueAsNumber;
+  const a=total('now'), b=total('next'), once=cents('once'), rate=cents('rate');
+  const extra=Math.floor((rate*cents('hours')+50)/100), monthly=b+extra;
+  const points=Array.from({length:n+1},(_,m)=>[a*m,once+monthly*m+a*Math.min(m,overlap)]);
+  const [stay,move]=points[n], delta=stay-move, base=delta+n*extra;
+  const month=points[1][1]<=a?1:monthly<a?Math.ceil((once+overlap*a)/(a-monthly)):null;
+  put('current',number(a/100));put('candidate',number(b/100));
+  const period=da?n+' md.':n+(n===1?' month':' months');
+  const label=delta>0?(da?'Besparelse ved flytning':'Savings from moving'):delta<0?(da?'Merudgift ved flytning':'Extra cost of moving'):(da?'Samme samlede pris':'Equal total cost');
+  put('headline',label+' · '+period);
+  put('benefit',money(Math.abs(delta)));
+  put('recovery',month===null?(da?'Flytningen tjener sig aldrig hjem med disse tal.':'Moving never breaks even with these inputs.'):
+    (da?'Flytningen er tjent hjem i måned ':'Break-even in month ')+number(month)+(month>n?(da?' · efter perioden':' · beyond this period'):''));
+  put('stay',money(stay));put('switch',money(move));put('both',money(a*Math.min(n,overlap)));put('recurring',money(monthly));
+  put('plotNote',da?'DKK pr. måned fra start. Engangsudgifter indgår fra måned 0.':'DKK by month. One-off costs are included at month 0.');
+  const cap=Math.min(Math.floor(base*100/(n*rate)),Math.floor((Math.floor(base/n)*100+49)/rate))/100;
+  put('threshold',base<0?(da?'Selv uden ekstra timer koster en flytning '+money(-base)+' mere i perioden.':'Even without extra hours, moving costs '+money(-base)+' more in this period.'):
+    (da?'Med en timepris på '+money(rate)+' er der plads til i alt '+number(cap)+' ekstra timer pr. måned, før det bliver dyrere at flytte end at blive.':
+    'At '+money(rate)+' per hour, moving can absorb up to '+number(cap)+' extra hours per month in total before it costs more than staying.'));
+  put('cli','python3 compare.py scenario.csv --months '+n+' --overlap '+overlap+' --hourly-rate '+rate/100+' --extra-hours '+cents('hours')/100);
+  draw(points,month);
+}
+$('export').onclick=()=>{
+  const lines=['item,current_dkk_month,candidate_dkk_month,move_dkk_once'];
+  for(const [k] of rows)lines.push([words[k][0],cents('now'+k)/100,cents('next'+k)/100,0].join(','));
+  lines.push('Migration,0,0,'+cents('once')/100);
+  const a=document.createElement('a');
+  a.download='scenario.csv';
+  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  document.querySelector('details').open=true;
+};
+$('print').onclick=()=>window.print();
+$('lang').onchange=language;
+$('inputs').oninput=render;
+$('reset').onclick=()=>{
+  const inputs=[...document.querySelectorAll('input')];
+  if(inputs.some(el=>el.value!==el.defaultValue)&&!confirm(da?'Erstat jeres tal med eksemplet?':'Replace your figures with the example?'))return;
+  inputs.forEach(el=>el.value=el.defaultValue);render();
+};
+build();language();
+</script>
+</body></html>
